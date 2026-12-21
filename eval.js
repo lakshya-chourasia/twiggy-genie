@@ -1,3 +1,4 @@
+delete process.env.GEMINI_API_KEY;
 import fs from "node:fs";
 process.env.DB_PATH = ":memory:";
 const { app } = await import("./app.js");

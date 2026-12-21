@@ -173,6 +173,7 @@ export async function app(req) {
     if (path === "/api/info")
       return json({
         demo,
+        geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
         cities: [...new Set(restaurants.map((r) => r.city))],
       });
     const token =
@@ -235,7 +236,7 @@ export async function app(req) {
             if (r.isError) throw Error(r.content[0].text);
             return r.structuredContent;
           };
-          const reply = await genie(msg, state, call);
+          const reply = await genie(msg, state, call, send);
           for (const text of reply.match(/\S+\s*/g) ?? []) {
             send({ text });
             if (process.env.DB_PATH !== ":memory:")

@@ -92,6 +92,7 @@ async function send(message) {
     placed = false;
   try {
     await api("chat", { message }, (e) => {
+      if (e.planner) bubble(e.planner, "trace");
       if (e.tool) {
         bubble(
           "↳ " +
@@ -205,6 +206,9 @@ const info = await (await fetch("/api/info")).json();
 $("source").textContent = info.demo
   ? "Demo menu · sample fixtures"
   : "Twiggy Genie · " + info.cities.length + " cities · Live MCP tools";
+if (info.geminiConfigured)
+  $("source").textContent +=
+    " · Gemini ranks meal requests. Keep personal details out of chat.";
 $("who").textContent = "Guest";
 for (const city of info.cities)
   $("settings").elements.city.add(new Option(city, city));

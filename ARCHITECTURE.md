@@ -36,3 +36,6 @@ A prompt cannot enforce expiration, ownership or one-time consumption across cli
 ## Walkthrough exercise
 
 Show the preview for D0001, change quantity under a sufficient budget, try the stale ID and then preview again. Compare an ambiguous “make it two” on an empty cart to a single-line cart. Reproduce the restaurant-name matching error described in README by reading the first-run example and inspecting the dish filter. Discuss why safe refusals can still fail task scoring.
+
+### Optional ranking
+After MCP search and local constraints, genie.js passes eligible candidates to gemini.js. Its response is a bounded array index. The server retains the original dish IDs, quantities, prices and checkout policy. Explicit cheapest, fastest and usual requests use deterministic ordering. No model is called during confirmation.

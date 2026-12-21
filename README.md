@@ -68,7 +68,7 @@ The SDK client, handler-level tests and all sample rows ran locally with in-memo
 
 ## AI usage log
 
-21 Dec 2026 — OpenAI Codex assisted with design, implementation, UI, tests, dataset analysis, debugging, deployment configuration and documentation. The runtime uses no hosted LLM. Review the source and reproduce the tests before attesting personal understanding.
+21 Dec 2026 — OpenAI Codex assisted with design, implementation, UI, tests, dataset analysis, debugging, deployment configuration and documentation. The baseline run used no hosted LLM. Review the source and reproduce the tests before attesting personal understanding.
 
 ## Hosted demo
 
@@ -77,3 +77,9 @@ The SDK client, handler-level tests and all sample rows ran locally with in-memo
 Remote Streamable HTTP endpoint is https://twiggy-genie-s1qd.onrender.com/mcp. Set BASE to the hosted origin above for token creation. The free Singapore service may sleep and its database resets on redeploy. The startup smoke check runs an SDK client over loopback HTTP. Render's first image reproduced 35/40, zero measured violations, 3.125 calls per scenario and a 14 ms mean in process.
 
 AI usage log continued — Codex also assisted with GitHub publication, Render setup, dependency upgrades and smoke-test automation.
+
+## Optional Gemini ranking
+
+Set GEMINI_API_KEY as a private Render environment variable and redeploy. Never commit a populated environment file. For eligible searches Gemini 3.1 Flash-Lite receives the lowercased meal request and up to 40 filtered candidates. Keep identifying details out of chat. No saved profile, session, description, address field or confirmation ID is sent. The provider receives whatever you type into the meal request. Model output can only reorder eligible results. On timeout, invalid output or provider failure the original order is retained. Eight calls per minute per instance, with provider quotas and billing controlled in Google AI Studio. The chat trace distinguishes successful ranking from fallback.
+
+The published scores use the local baseline. Run npm run eval without EVAL_URL to reproduce it. Hosted Gemini requests may incur fees. AI usage log — Codex added the ranking integration and mocked failure tests.

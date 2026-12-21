@@ -1,3 +1,4 @@
+import { rankMeals } from "./gemini.js";
 import { lower, dishes, restaurants } from "./catalog.js";
 const vocabulary = new Set(
   [
@@ -74,7 +75,7 @@ function summary(c) {
     " min"
   );
 }
-export async function genie(message, state, call) {
+export async function genie(message, state, call, emit = () => {}) {
   const t = lower(message).replace(/[.!?]+$/, "");
   const pending = state((u) => {
     let id = u.pending;
@@ -280,6 +281,8 @@ export async function genie(message, state, call) {
     return "I could not find that restaurant with a matching dish. Should I check another place?";
   if (!choices.length)
     return "No match within your limits. Would you like a different dish?";
+  if (!usual && !/cheap|sasta|fast|jaldi/.test(t))
+    choices = await rankMeals(t, choices, emit);
   if (/^(show|suggest|recommend|find|list)/.test(t)) {
     state((u) => (u.constraints = f));
     return (

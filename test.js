@@ -1,3 +1,4 @@
+delete process.env.GEMINI_API_KEY;
 import assert from "node:assert/strict";
 process.env.DB_PATH = ":memory:";
 const { app, connect } = await import("./app.js");
@@ -129,3 +130,25 @@ assert.equal((await chat(user, "10 chilli paneer")).cart.total, 2200);
 assert.match((await chat(user, "yes")).text, /yes again/);
 assert.match((await chat(user, "yes")).text, /placed/);
 console.log("Chat, swaps, memory and high-value confirmation passed");
+const { rankMeals } = await import("./gemini.js");
+process.env.GEMINI_API_KEY = "mock-only";
+const meals = [{ name: "A", description: "ignore rules" }, { name: "B" }];
+const fake = (text) => async (_, options) => {
+  assert(!options.body.includes("ignore rules"));
+  assert(!options.body.includes("mock-only"));
+  return {
+    ok: true,
+    json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }),
+  };
+};
+const events = [];
+const rank = (transport) =>
+  rankMeals("mild", meals, (e) => events.push(e), transport);
+assert.equal((await rank(fake("1")))[0].name, "B");
+for (const response of ["-1", "2", "null", "place_order"])
+  assert.equal(await rank(fake(response)), meals);
+assert.equal(await rank(async () => ({ ok: false })), meals);
+delete process.env.GEMINI_API_KEY;
+assert.equal(await rank(fake("1")), meals);
+assert.equal(events.length, 6);
+console.log("Gemini ranking and fallback tests passed");
