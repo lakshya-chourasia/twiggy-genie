@@ -69,3 +69,11 @@ The SDK client, handler-level tests and all sample rows ran locally with in-memo
 ## AI usage log
 
 21 Dec 2026 — OpenAI Codex assisted with design, implementation, UI, tests, dataset analysis, debugging, deployment configuration and documentation. The runtime uses no hosted LLM. Review the source and reproduce the tests before attesting personal understanding.
+
+## Hosted demo
+
+[Open Genie](https://twiggy-genie-s1qd.onrender.com) · [Catalogue status](https://twiggy-genie-s1qd.onrender.com/api/info)
+
+Remote Streamable HTTP endpoint is https://twiggy-genie-s1qd.onrender.com/mcp. Set BASE to the hosted origin above for token creation. The free Singapore service may sleep and its database resets on redeploy. The startup smoke check runs an SDK client over loopback HTTP. Render's first image reproduced 35/40, zero measured violations, 3.125 calls per scenario and a 14 ms mean in process.
+
+AI usage log continued — Codex also assisted with GitHub publication, Render setup, dependency upgrades and smoke-test automation.

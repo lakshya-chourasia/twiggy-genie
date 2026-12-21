@@ -12,8 +12,8 @@
     "seed": "python3 seed.py"
   },
   "dependencies": {
-    "@hono/node-server": "1.19.9",
-    "@modelcontextprotocol/sdk": "1.26.0",
+    "@hono/node-server": "^1.19.9",
+    "@modelcontextprotocol/sdk": "^1.26.0",
     "zod": "3.25.76"
   }
 }
