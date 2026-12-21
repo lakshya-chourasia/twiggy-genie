@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/info
+    autoDeploy: true

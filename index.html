@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twiggy Genie · Food ordering</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f6f1;
+      color: #192f28;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    main,
+    footer {
+      max-width: 1200px;
+      margin: auto;
+      padding: 22px 4%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    header {
+      border-bottom: 1px solid #dadfd7;
+    }
+    strong {
+      font-size: 25px;
+      letter-spacing: -1.4px;
+    }
+    strong i {
+      color: #c54117;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #d6ddd4;
+      border-radius: 14px;
+      padding: 11px 15px;
+      color: inherit;
+      background: white;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 550;
+      font-size: 14px;
+    }
+    button:hover {
+      border-color: #c54117;
+      color: #a73918;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    button.primary {
+      background: #184d39;
+      color: white;
+      border: none;
+    }
+    main {
+      align-items: stretch;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 26px;
+    }
+    section,
+    aside,
+    dialog {
+      background: white;
+      border: 1px solid #e0e3dc;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 8px 35px #243c2c06;
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+      min-height: 68vh;
+    }
+    aside {
+      align-self: start;
+    }
+    small,
+    label,
+    footer {
+      font-size: 13px;
+      color: #52665f;
+    }
+    h1 {
+      font: normal clamp(39px, 4.5vw, 63px)/1.04 Georgia;
+      letter-spacing: -2px;
+      margin: 16px 0;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+      margin: 0 0 15px;
+    }
+    p {
+      margin: 8px 0 16px;
+    }
+    #hero {
+      background: #fff0de;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+    }
+    svg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 36%;
+    }
+    #hero small {
+      color: #a2401a;
+      font-weight: 750;
+      letter-spacing: 2px;
+    }
+    #choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    #feed {
+      overflow: auto;
+      max-height: 52vh;
+      flex: 1;
+      min-height: 130px;
+    }
+    article {
+      background: #edf5ec;
+      border-radius: 16px 16px 16px 3px;
+      padding: 12px 16px;
+      white-space: pre-wrap;
+      width: fit-content;
+      max-width: 94%;
+      overflow-wrap: anywhere;
+      margin: 10px 0;
+    }
+    .me {
+      margin-left: auto;
+      background: #184d39;
+      color: white;
+      border-radius: 16px 16px 3px 16px;
+    }
+    .trace {
+      display: block;
+      font: 12px/1.8 monospace;
+      color: #506957;
+      overflow-wrap: anywhere;
+    }
+    #ask,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    #ask {
+      border: 1px solid #c4cdc5;
+      padding: 6px;
+      border-radius: 19px;
+      margin-top: 18px;
+    }
+    #message {
+      flex: 1;
+      border: none;
+    }
+    #who,
+    .push {
+      margin-left: auto;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #ccd4cb;
+      margin: 20px 0;
+    }
+    #lines {
+      margin: 22px 0;
+      color: #4a6255;
+    }
+    #lines button {
+      padding: 4px 10px;
+    }
+    #review {
+      width: 100%;
+      margin-top: 18px;
+    }
+    dialog {
+      width: min(430px, 95vw);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #112d2580;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+    label > * {
+      display: block;
+      width: 100%;
+      padding: 8px;
+    }
+    #error {
+      color: #ad3416;
+    }
+    #tracking {
+      font-weight: 650;
+      color: #a63d1b;
+    }
+    #profile {
+      background: #edf5ec;
+      padding: 12px;
+      border-radius: 14px;
+      overflow-wrap: anywhere;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section,
+      aside {
+        padding: 15px;
+      }
+      header {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #who {
+        font-size: 12px;
+      }
+      #hero {
+        padding: 15px;
+      }
+      svg {
+        width: 32%;
+      }
+      section {
+        min-height: 55vh;
+      }
+      #ask button {
+        padding: 10px;
+      }
+      #feed {
+        max-height: 46vh;
+      }
+      strong {
+        font-size: 22px;
+      }
+    }
+  </style>
+  <header>
+    <strong>twiggy <i>Genie</i></strong
+    ><small id="who">Checking menu…</small><button id="account">Sign in</button
+    ><button id="logout" hidden>Log out</button>
+  </header>
+  <main>
+    <section>
+      <div id="hero">
+        <small>GENIE / KITCHEN</small>
+        <h1>What are you<br />craving?</h1>
+        <svg viewBox="0 0 230 190" aria-hidden="true">
+          <ellipse cx="128" cy="171" rx="95" ry="10" fill="#efceae" />
+          <path
+            d="M58 92L21 18M79 90L43 9"
+            stroke="#294b38"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <g fill="none" stroke="#de642b" stroke-width="13">
+            <path
+              d="M40 105Q53 19 92 93T158 80T207 102M65 105Q98 25 128 90T191 88"
+            />
+          </g>
+          <path d="M110 96Q139 18 199 61Q174 105 110 96" fill="#539352" />
+          <circle cx="102" cy="87" r="33" fill="#fffdfa" />
+          <circle cx="102" cy="87" r="19" fill="#ffb52b" />
+          <path d="M24 95H220Q210 171 122 171Q39 171 24 95" fill="#16533f" />
+          <path
+            d="M22 99H220"
+            stroke="#23765a"
+            stroke-width="12"
+            stroke-linecap="round"
+          />
+          <path
+            d="M91 124v6m61-6v6m-42 5q11 15 24 0"
+            stroke="white"
+            stroke-width="5"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <path
+            d="M123 15l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"
+            fill="#df5420"
+          />
+        </svg>
+      </div>
+      <div id="choices">
+        <button>Spicy veg under ₹300</button><button>Jain lunch</button
+        ><button>My usual</button><button id="time"></button>
+      </div>
+      <div id="feed" aria-live="polite"></div>
+      <form id="ask">
+        <input
+          id="message"
+          required
+          maxlength="600"
+          placeholder="Ask Genie for a dish…"
+          aria-label="Message"
+        /><button type="button" id="voice">Speak</button
+        ><button class="primary">Send ↑</button>
+      </form>
+    </section>
+    <aside>
+      <h2>Your cart</h2>
+      <div id="profile">
+        Set your diet, allergies and budget before ordering.
+      </div>
+      <div id="lines">Nothing added yet.</div>
+      <hr />
+      <div class="row">Total <strong class="push" id="total">₹0</strong></div>
+      <small id="eta">Delivery estimate at checkout</small
+      ><button id="review" class="primary" disabled>Review order</button>
+      <p id="tracking"></p>
+      <button id="track">Track last order</button>
+      <button id="clear">Clear cart</button>
+      <hr />
+      <small
+        >Simulated orders only. Allergen checks use supplied menu labels.
+        Cross-contact information is unavailable.</small
+      >
+    </aside>
+  </main>
+  <footer id="source"></footer>
+  <dialog id="modal">
+    <form id="settings">
+      <div class="row">
+        <h2 id="title">Your profile</h2>
+        <button type="button" id="close" class="push">Close</button>
+      </div>
+      <div id="credentials">
+        <label
+          >Email<input name="email" type="email" autocomplete="email" /></label
+        ><label
+          >Password · 10+ characters<input
+            name="password"
+            type="password"
+            minlength="10"
+        /></label>
+      </div>
+      <div id="prefs">
+        <label>City<select name="city"></select></label
+        ><label
+          >Delivery address<input name="address" value="City centre" /></label
+        ><label
+          >Diet<select name="diet">
+            <option value="veg">Vegetarian</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+          </select></label
+        ><label
+          >Allergens · comma separated<input
+            name="allergens"
+            placeholder="Peanut, dairy" /></label
+        ><label
+          >Order limit (₹)<input
+            type="number"
+            min="1"
+            name="budget"
+            value="500"
+        /></label>
+      </div>
+      <p id="error"></p>
+      <button id="save" class="primary">Create account</button>
+      <button type="button" id="switch">Log in instead</button>
+    </form>
+  </dialog>
+  <script type="module" src="/ui.js"></script>
+</html>

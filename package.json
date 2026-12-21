@@ -1,0 +1,19 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "DEMO=1 node test.js",
+    "eval": "node eval.js",
+    "seed": "python3 seed.py"
+  },
+  "dependencies": {
+    "@hono/node-server": "1.19.9",
+    "@modelcontextprotocol/sdk": "1.26.0",
+    "zod": "3.25.76"
+  }
+}

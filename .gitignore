@@ -1,0 +1,7 @@
+*.db*
+data/
+*.zip
+.env*
+node_modules/
+node_modules
+!.env.example
